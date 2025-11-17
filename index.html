@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Генерація таблиці</title>
+  <style>
+    th { background: black; color: white; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    td { padding: 8px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+  <h2>Рандомна генерація таблиці</h2>
+
+  <label>Інтервал генерації (мс): </label>
+  <input type="number" id="interval" value="1000" min="100">
+  <button id="startBtn">Старт</button>
+  <button id="stopBtn">Стоп</button>
+
+  <table id="dataTable">
+    <thead>
+      <tr><th>ID</th><th>ЧИсло</th><th>Дата</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+<script>
+let generator = null;
+let counter = 1;
+
+function generate() 
+{
+  const tbody = document.querySelector('#dataTable tbody');
+  const tr = document.createElement('tr');
+
+  const randomNumber = Math.floor(Math.random() * 1000);
+  const date = new Date().toLocaleTimeString();
+
+  tr.innerHTML = `<td>${counter++}</td><td>${randomNumber}</td><td>${date}</td>`;
+  tbody.appendChild(tr);
+} 
+
+document.getElementById('startBtn').onclick = () => 
+{
+  const interval = parseInt(document.getElementById('interval').value);
+  if (generator) return;
+  generator = setInterval(generate, interval);
+};
+
+document.getElementById('stopBtn').onclick = () => 
+{
+  clearInterval(generator);
+  generator = null;
+};
+</script>
+</body>
+</html>
